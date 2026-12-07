@@ -11,29 +11,27 @@
 - Added two settings to hide the title and artist in the presence respectively. This way you can toggle between showing the title, artist and album individually. Implements [#900](https://github.com/ungive/discord-music-presence/issues/900)
 - Added a setting to hide the album name when it matches the title. Implements [#898](<https://github.com/ungive/discord-music-presence/issues/898>)
 - Bug fixes and other improvements
-  - Proxy: Fixed premature cancellation of ongoing connection attempts under certain circumstances. Fixes [#911](https://github.com/ungive/discord-music-presence/issues/911)
+  - Covers: Fixed premature cancellation of ongoing connection attempts to the cover image proxy server under certain circumstances, which lead to covers not being shown. Fixes [#911](https://github.com/ungive/discord-music-presence/issues/911)
   - Fixed very rare freezes of the app due to a bug in the cover image proxy client that caused thread starvation. Fixes [#902](<https://github.com/ungive/discord-music-presence/issues/902>)
-  - Fixed the TIDAL API not working anymore due to a breaking change that made all API requests fail. Fixes [#979](<https://github.com/ungive/discord-music-presence/issues/979>)
+  - TIDAL: Fixed the TIDAL API not working anymore due to a breaking change in their API that made all API requests fail. Fixes [#979](<https://github.com/ungive/discord-music-presence/issues/979>)
   - Linux: Fixed fatal media detection errors with some media players. Failing players now do not cause fatal errors anymore. Fixes [#930](<https://github.com/ungive/discord-music-presence/issues/930>)
   - Fixed changes to some player-specific metadata edits not being stored properly. Fixes [#884](<https://github.com/ungive/discord-music-presence/issues/884>)
   - Fixed some Unicode characters not appearing in the Discord presence. Fixes [#885](<https://github.com/ungive/discord-music-presence/issues/885>)
   - Linux: Players with the suffix `.pid<digits>` can now be detected by Music Presence. Fixes [#963](<https://github.com/ungive/discord-music-presence/issues/963>)
-  - Fixed occassional "SSL server verification failed" errors for some people. Fixes [#972](<https://github.com/ungive/discord-music-presence/issues/972>)
-  - Fixed Spotify podcast settings not working anymore. Fixes [#884](<https://github.com/ungive/discord-music-presence/issues/884>)
-  - Fixed SSL server verification failures by updating cpp-httplib to version 0.61.0. Fixes [#972](<https://github.com/ungive/discord-music-presence/issues/972>)
-  - Linux: Fixed mpv detection by matching instance suffixes with letters in them. Fixes [#1034](https://github.com/ungive/discord-music-presence/issues/1034)
-  - When "Title line" or "Artist line" is selected for "Display text", the configured profile display text is shown as the display text, when the title or artist are not known or disabled respectively
-  - Fixed the album being shown in the place of the artist when settings like "Show the song title and artist on a single line" were enabled
-  - Windows: Fixed missing cover images when using certain system-wide tunneling/proxying or VPN software that didn't work with IPv6 or had IPv6 disabled. Fixes [#839](https://github.com/ungive/discord-music-presence/issues/839)
-  - Added a metadata preset to filter out media with only the title "Not Playing" in the latest Apple Music desktop app. This is enabled by default. Fixes [#1047](https://github.com/ungive/discord-music-presence/issues/1047)
+  - Fixed consistent "SSL server verification failed" errors for a relatively large group of people. Fixes [#972](<https://github.com/ungive/discord-music-presence/issues/972>)
+  - Spotify: Fixed Spotify podcast settings not working anymore. Fixes [#884](<https://github.com/ungive/discord-music-presence/issues/884>)
+  - mpv (Linux): Fixed mpv detection by matching instance suffixes with letters in them. Fixes [#1034](https://github.com/ungive/discord-music-presence/issues/1034)
+  - When "Title line" or "Artist line" is selected for "Display text", the configured "Profile display text" is shown as the display text instead, when both the title or artist are not known or disabled
+  - Fixed the album name being shown in place of the artist when settings like "Show the song title and artist on a single line" were enabled
+  - Covers (Windows): Fixed missing cover images when using certain system-wide tunneling/proxying or VPN software that didn't work with IPv6 or had IPv6 disabled. Fixes [#839](https://github.com/ungive/discord-music-presence/issues/839)
+  - Apple Music: Added a metadata preset to filter out media with only the title "Not Playing" in the latest Apple Music desktop app. This is enabled by default. Fixes [#1047](https://github.com/ungive/discord-music-presence/issues/1047)
   - Fixed album names erroneously being an empty string, when the album is not reported by a player. This was a regression caused by the addition of metadata edits/presets. This also fixes songs not being found with certain music APIs. Fixes [#1046](https://github.com/ungive/discord-music-presence/issues/1046)
   - Fixed missing album URL in the status, when the album name is not reported by the media player and is guessed from the API results
-  - Added a fix for the Apple Music website, which consistently reports incorrect playback positions and track durations. If something breaks or malfunctions, this fix can be disabled in the advanced settings of Music Presence, to restore the original behavior. Fixes [#1041](https://github.com/ungive/discord-music-presence/issues/1041)
+  - Apple Music (website): Added a fix for the Apple Music website, which consistently reports incorrect playback positions and track durations. If something breaks or malfunctions, this fix can be disabled in the advanced settings of Music Presence, to restore the original behavior. Fixes [#1041](https://github.com/ungive/discord-music-presence/issues/1041)
   - Improved player detection and identification to include documentation of caveats and quirks of specific media player implementations. This allows executing specific fixes only for specific player implementations that actually need those fixes
   - Implemented matching of the product name on Windows with media player identification, to allow for more fine-grained media player identification and more accurate documentation of media player caveats
-  - Fixed typo in the name and description of the metadata preset that removes media with the title "Connecting..."
-  - Fixed local files on Spotify sometimes being filtered out by the Spotify advertisement filter. Removed the filter from Metadata > Edits > Presets > Basic filters and turned it into a switch under the Advanced settings, as pure metadata filtering is insufficient to detect advertisements. Fixes [#1050](https://github.com/ungive/discord-music-presence/issues/1050)
-  - Removed the filter Deezer advertisement filter from Metadata > Edits > Presets > Basic filters. Deezer advertisements cannot be detected reliably anymore, as they are reported with normal song metadata, which makes them effectively indistinguishable from real songs. See [#1091](https://github.com/ungive/discord-music-presence/issues/1091)
+  - Spotify: Fixed local files on Spotify sometimes being filtered out by the Spotify advertisement filter. Removed the filter from Metadata > Edits > Presets > Basic filters and turned it into a switch under the Advanced settings, as pure metadata filtering is insufficient to detect advertisements. This fix works with the Spotify desktop app on all operating systems. If you use the Spotify website or you installed it as on Windows 11 via Edge using an ad blocker is recommended, as ads cannot be detected reliably then. Fixes [#1050](https://github.com/ungive/discord-music-presence/issues/1050)
+  - Deezer Removed the filter Deezer advertisement filter from Metadata > Edits > Presets > Basic filters. Deezer advertisements cannot be detected reliably anymore, as they are reported with normal song metadata, which makes them effectively indistinguishable from real songs. See [#1091](https://github.com/ungive/discord-music-presence/issues/1091)
 - New languages
   - TODO
 - Added media players
