@@ -37,6 +37,8 @@
   - Fixed the album URL not being shown, when the cover image is missing and the placeholder image is shown
   - Fixed the playing icon not being shown in some cases, when the large image is the player logo
   - Spotify: Fixed status not showing playing media from other media players, when Spotify is playing a Podcast and podcasts are never shown or when Spotify is playing a normal song and only podcasts are shown
+  - AppleScript: Fixed slow media detection on app startup due to media not being polled immediately. Instead it was polled only after the poll interval elapsed once. Fixes [#1120](https://github.com/ungive/discord-music-presence/issues/1120)
+  - AppleScript: Fixed old media information being reported when switching between AppleScript and MediaRemote. Fixes [#1122](https://github.com/ungive/discord-music-presence/issues/1122)
 - New languages
   - TODO
 - Added media players
