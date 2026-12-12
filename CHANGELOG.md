@@ -12,6 +12,7 @@
 - Added two settings to hide the title and artist in the presence respectively. This way you can toggle between showing the title, artist and album individually. Implements [#900](https://github.com/ungive/discord-music-presence/issues/900)
 - Added a setting to hide the album name when it matches the title. Implements [#898](<https://github.com/ungive/discord-music-presence/issues/898>)
 - Significantly reduced the time until the first presence is visible on your profile and the time it takes to reconnect to Discord when switching between media players while using "Player name" for the "Profile display text" appearance setting. Fixes [#1112](https://github.com/ungive/discord-music-presence/issues/1112). Check the linked issue for more details
+- Added a setting to change the display style of text. You can choose "Lowercase" and "Uppercase" to show all text in your status in lowercase or uppercase respectively. If you have ideas for new styles, feel free to open an issue! Implements [#1116](https://github.com/ungive/discord-music-presence/issues/1116)
 - Bug fixes and other improvements
   - Covers: Fixed premature cancellation of ongoing connection attempts to the cover image proxy server under certain circumstances, which lead to covers not being shown. Fixes [#911](https://github.com/ungive/discord-music-presence/issues/911)
   - Fixed very rare freezes of the app due to a bug in the cover image proxy client that caused thread starvation. Fixes [#902](<https://github.com/ungive/discord-music-presence/issues/902>)
@@ -39,6 +40,7 @@
   - Spotify: Fixed status not showing playing media from other media players, when Spotify is playing a Podcast and podcasts are never shown or when Spotify is playing a normal song and only podcasts are shown
   - AppleScript: Fixed slow media detection on app startup due to media not being polled immediately. Instead it was polled only after the poll interval elapsed once. Fixes [#1120](https://github.com/ungive/discord-music-presence/issues/1120)
   - AppleScript: Fixed old media information being reported when switching between AppleScript and MediaRemote. Fixes [#1122](https://github.com/ungive/discord-music-presence/issues/1122)
+  - Fixed tray menu updates being delayed. This was because the rate limits for the Discord RPC were applied first before the tray menu was updated. The tray menu now updates instantly, which means you can also clear paused media instantly. Fixes [#1116](https://github.com/ungive/discord-music-presence/issues/1116)
 - New languages
   - TODO
 - Added media players
