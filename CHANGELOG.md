@@ -41,6 +41,9 @@
   - AppleScript: Fixed slow media detection on app startup due to media not being polled immediately. Instead it was polled only after the poll interval elapsed once. Fixes [#1120](https://github.com/ungive/discord-music-presence/issues/1120)
   - AppleScript: Fixed old media information being reported when switching between AppleScript and MediaRemote. Fixes [#1122](https://github.com/ungive/discord-music-presence/issues/1122)
   - Fixed tray menu updates being delayed. This was because the rate limits for the Discord RPC were applied first before the tray menu was updated. The tray menu now updates instantly, which means you can also clear paused media instantly. Fixes [#1116](https://github.com/ungive/discord-music-presence/issues/1116)
+  - TIDAL: Fixed media showing up in the Discord status that contained the current playlist name or user profile that is opened in the app. Fixes [#1124](https://github.com/ungive/discord-music-presence/issues/1124)
+  - Metadata edits now show all filters and edits that are applied. This adds the "Remove bad start-up metadata" filter to the list of basic filters in Metadata > Edits > Presets in the settings, which was previously hidden
+  - Settings: Fixed high CPU usage while the welcome panel of the settings window is opened. Fixes [#1125](https://github.com/ungive/discord-music-presence/issues/1125)
 - New languages
   - TODO
 - Added media players
