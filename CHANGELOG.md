@@ -13,6 +13,7 @@
 - Added a setting to hide the album name when it matches the title. Implements [#898](<https://github.com/ungive/discord-music-presence/issues/898>)
 - Significantly reduced the time until the first presence is visible on your profile and the time it takes to reconnect to Discord when switching between media players while using "Player name" for the "Profile display text" appearance setting. Fixes [#1112](https://github.com/ungive/discord-music-presence/issues/1112). Check the linked issue for more details
 - Added a setting to change the display style of text. You can choose "Lowercase" and "Uppercase" to show all text in your status in lowercase or uppercase respectively. If you have ideas for new styles, feel free to open an issue! Implements [#1116](https://github.com/ungive/discord-music-presence/issues/1116)
+- The app is now available as a native Windows ARM executable. Note that the installer itself remains x86_64, but it installs the ARM version of the app. Implements [#1135](https://github.com/ungive/discord-music-presence/issues/1135)
 - Bug fixes and other improvements
   - Covers: Fixed premature cancellation of ongoing connection attempts to the cover image proxy server under certain circumstances, which lead to covers not being shown. Fixes [#911](https://github.com/ungive/discord-music-presence/issues/911)
   - Fixed very rare freezes of the app due to a bug in the cover image proxy client that caused thread starvation. Fixes [#902](<https://github.com/ungive/discord-music-presence/issues/902>)
@@ -44,6 +45,8 @@
   - TIDAL: Fixed media showing up in the Discord status that contained the current playlist name or user profile that is opened in the app. Fixes [#1124](https://github.com/ungive/discord-music-presence/issues/1124)
   - Metadata edits now show all filters and edits that are applied. This adds the "Remove bad start-up metadata" filter to the list of basic filters in Metadata > Edits > Presets in the settings, which was previously hidden
   - Settings: Fixed high CPU usage while the welcome panel of the settings window is opened. Fixes [#1125](https://github.com/ungive/discord-music-presence/issues/1125)
+  - Spotify: Improved podcast identification and added a toggle in the Advanced settings to turn it off. Podcasts are now reliably identified in the Spotify desktop app on Linux and on Mac, when using the AppleScript media source. On other operating systems it's still guessed by checking for a missing artist, which can be unreliable and interfere with local files, when a local file doesn't have an artist, but it does have an album. Fixes [#1094](https://github.com/ungive/discord-music-presence/issues/1094)
+  - Spotify on Mac via AppleScript: Fixed status showing track URLs like `spotify:local:<...>` when playing a local file. Only track and podcast episode URLs are shown in the Discord status now
 - New languages
   - TODO
 - Added media players
